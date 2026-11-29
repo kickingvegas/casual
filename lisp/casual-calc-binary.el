@@ -54,7 +54,7 @@
      :description (lambda ()
                     (format "Radix (now %s)›" (casual-calc-number-radix-label)))
      :transient t)
-    ("z" "Leading Zeroes" calc-leading-zeros
+    ("Z" "Leading Zeroes" calc-leading-zeros
      :description (lambda ()
                     (casual-lib-checkbox-label calc-leading-zeros "Leading Zeroes"))
      :transient t)

@@ -162,10 +162,8 @@ Invokes command `calc-roll-down'."
 (transient-define-group casual-calc-navigation-group
   [:class transient-row
    (casual-lib-quit-one)
-   (casual-calc-algebraic-entry)
-   (casual-calc-enter)
-   (casual-calc-roll-down)
-   (casual-calc-pop)
+   ("w" "COPY" casual-calc--copy-as-kill :transient t)
+   ("z" "VAR›" casual-calc-variable-crud-tmenu)
    (casual-calc-undo-suffix)
    (casual-lib-quit-all)])
 

@@ -396,12 +396,12 @@ This string name is used in the canvas legend (key)."
    ["Title"
     ("x" "Set 𝑥…" casual-calc--graph-title-x :transient t); refactor to new axis menu
     ("y" "Set 𝑦…" casual-calc--graph-title-y :transient t)
-    ("z" "Set 𝑧…" casual-calc--graph-title-z :transient t)]
+    ("c" "Set 𝑧…" casual-calc--graph-title-z :transient t)]
 
    ["Log/Linear"
     ("X" "Toggle 𝑥" casual-calc--graph-log-x :transient t)
     ("Y" "Toggle 𝑦" casual-calc--graph-log-y :transient t)
-    ("Z" "Toggle 𝑧" casual-calc--graph-log-z :transient t)]
+    ("C" "Toggle 𝑧" casual-calc--graph-log-z :transient t)]
 
    ["Zero Axis"
     ("1" "Toggle 𝑥" casual-calc--graph-zero-x :transient t); refactor to new menu

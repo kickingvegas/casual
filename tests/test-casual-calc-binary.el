@@ -45,7 +45,7 @@
                         ("ò" . casual-calc--rshift-arith)
                         ("" . casual-calc--rotate-binary)
 
-                        ("z" . calc-leading-zeros)
+                        ("Z" . calc-leading-zeros)
                         ("," . calc-group-char)
                         ("R" . casual-calc-radix-tmenu)
                         ("w" . casual-calc--word-size)

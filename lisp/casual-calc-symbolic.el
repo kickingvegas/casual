@@ -77,7 +77,8 @@
     ("S" "Summations›" casual-calc-summations-tmenu :transient nil)
     ("l" "Equalities & Logic›" casual-calc-symbolic-logic-tmenu :transient nil)
     ("g" "Graphics›" casual-calc-plot-tmenu :transient nil)
-    ("z" "Variables›" casual-calc-variable-crud-tmenu :transient nil)]
+    ;; ("z" "VAR›" casual-calc-variable-crud-tmenu :transient nil)
+    ]
 
    ["Settings"
     ("A" calc-algebraic-mode
