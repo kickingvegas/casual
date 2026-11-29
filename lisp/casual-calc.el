@@ -122,15 +122,18 @@ source."
 
    ["Stack"
     :pad-keys t
-    ("S" "SWAP" casual-calc--stack-swap :transient t)
-    ("]" "ROLL" casual-calc--stack-roll-all :transient t)
-    ("d" "DROP" casual-calc--stack-drop :transient t)
+    ("\\" "SWAP" casual-calc--stack-swap :transient t)
+    ("[" "ROLL↑" casual-calc--stack-roll-up-all :transient t)
+    ("C" "CLEAR" casual-calc--stack-clear :transient t)
+    (casual-calc-algebraic-entry)
     ("s" "STO" casual-calc--store :transient t)
-    ("C" "CLEAR" casual-calc--stack-clear :transient t)]
+    ("w" "COPY" casual-calc--copy-as-kill :transient nil)]
 
    [""
+    :pad-keys t
     ("L" "LAST" casual-calc--stack-last :transient t)
-    ("w" "COPY" casual-calc--copy-as-kill :transient nil)
+    ("]" "ROLL↓" casual-calc--stack-roll-down-all :transient t)
+    ("DEL" "POP" casual-calc--stack-drop :transient t)
     ("`" "EDIT" calc-edit)
     ("r" "RCL" casual-calc--recall :transient t)
     ("z" "VAR›" casual-calc-variable-crud-tmenu)]
@@ -172,10 +175,7 @@ source."
     ("a" "ALG›" casual-calc-symbolic-tmenu)]]
 
   [:class transient-row
-   (casual-calc-algebraic-entry)
    (casual-calc-enter)
-   (casual-calc-roll-down)
-   (casual-calc-pop)
    (casual-calc-undo-suffix)
    ("q" "Quit" calc-quit)])
 

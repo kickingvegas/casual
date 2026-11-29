@@ -1,6 +1,6 @@
 ;;; casual-calc-complex.el --- Casual Complex Menu        -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2024-2025  Charles Y. Choi
+;; Copyright (C) 2024-2026  Charles Y. Choi
 
 ;; Author: Charles Choi <kickingvegas@gmail.com>
 ;; Keywords: tools
@@ -32,10 +32,12 @@
   "Casual complex number functions menu."
   [["Complex Number"
     ("r" "Real Part" calc-re :transient t)
+    ("c" "Complex Conjugate" calc-conj :transient t)]
+   [""
     ("i" "Imaginary Part" calc-im :transient t)
-    ("c" "Complex Conjugate" calc-conj :transient t)
-    ("a" "Argument" calc-argument :transient t)]
-   casual-calc-operators-group]
+    ("a" "Argument" calc-argument :transient t)]]
+
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (provide 'casual-calc-complex)

@@ -55,18 +55,17 @@
 
    ["Business Days"
     ("a" "Add" calc-business-days-plus :transient t)
-    ("s" "Subtract" calc-business-days-minus :transient t)]
-
-   casual-calc-operators-group]
+    ("s" "Subtract" calc-business-days-minus :transient t)]]
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-first-day-tmenu ()
   "Casual time first day of menu."
   [["First Day Of"
-    ("w" "Week" calc-new-week :transient t)
+    ("W" "Week" calc-new-week :transient t)
     ("m" "Month" calc-new-month :transient t)
-    ("y" "Year" calc-new-year :transient t)]
-   casual-calc-operators-group]
+    ("y" "Year" calc-new-year :transient t)]]
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (provide 'casual-calc-time)

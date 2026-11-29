@@ -1,6 +1,6 @@
 ;;; test-casual-calc-symbolic.el --- Casual Symbolic Tests  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2024-2025  Charles Y. Choi
+;; Copyright (C) 2024-2026  Charles Y. Choi
 
 ;; Author: Charles Choi <kickingvegas@gmail.com>
 ;; Keywords: tools
@@ -101,7 +101,7 @@
                         ("c" . casual-calc--collect)
                         ("a" . casual-calc--apart)
                         ("n" . casual-calc--normalize-rat)
-                        ("\\" . casual-calc--poly-div)
+                        ("D" . casual-calc--poly-div)
                         ("%" . casual-calc--poly-rem)
                         ("/" . casual-calc--poly-div-rem)
                         ("g" . casual-calc--poly-gcd))))
@@ -136,7 +136,7 @@
                         ("m" . casual-calc--find-minimum)
                         ("x" . casual-calc--find-maximum)
                         ("h" . casual-calc--head)
-                        ("w" . casual-calc--why))))
+                        ("W" . casual-calc--why))))
     (casualt-suffix-testbench-runner test-vectors
                                      #'casual-calc-solve-numeric-tmenu
                                      '(lambda () (random 5000))))

@@ -1,6 +1,6 @@
 ;;; casual-calc-rounding.el --- Casual Rounding Menu      -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2024-2025  Charles Y. Choi
+;; Copyright (C) 2024-2026  Charles Y. Choi
 
 ;; Author: Charles Choi <kickingvegas@gmail.com>
 ;; Keywords: tools
@@ -32,11 +32,12 @@
   "Casual rounding functions menu."
   [["Rounding Functions"
     ("r" "Round" casual-calc--round :transient t)
-    ("f" "Floor" casual-calc--floor :transient t)
+    ("f" "Floor" casual-calc--floor :transient t)]
+   [""
     ("c" "Ceiling" casual-calc--ceiling :transient t)
-    ("t" "Truncate" casual-calc--trunc :transient t)]
-   casual-calc-operators-group]
+    ("t" "Truncate" casual-calc--trunc :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (provide 'casual-calc-rounding)

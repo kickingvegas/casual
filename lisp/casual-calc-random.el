@@ -1,6 +1,6 @@
 ;;; casual-calc-random.el --- Casual Random Menu          -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2024-2025  Charles Y. Choi
+;; Copyright (C) 2024-2026  Charles Y. Choi
 
 ;; Author: Charles Choi <kickingvegas@gmail.com>
 ;; Keywords: tools
@@ -53,7 +53,7 @@
   ["Repeat"
    ("a" "Random number again" calc-random-again :transient t)]
 
-  casual-calc-operators-group-row
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (provide 'casual-calc-random)

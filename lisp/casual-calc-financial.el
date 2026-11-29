@@ -61,6 +61,7 @@
   ["Depreciation"
    ("d" "Depreciation›" casual-calc-fin-depreciation-tmenu)]
 
+  casual-calc-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-fin-npv-tmenu ()
@@ -75,6 +76,7 @@
 
   [("n" "Net Present Value (1:)" casual-calc--fin-npv :transient t)]
 
+  casual-calc-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-fin-pv-fv-tmenu ()
@@ -101,6 +103,7 @@
    ("p" "Periodic" casual-calc--fin-pv-periodic :transient t)
    ("P" "Lump Sum" casual-calc--fin-pv-lump :transient t)]
 
+  casual-calc-stack-group
   casual-calc-navigation-group)
 
 
@@ -120,6 +123,7 @@
   ["Projected payment per period"
    ("p" "Payment" casual-calc--fin-periodic-payment :transient t)]
 
+  casual-calc-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-fin-number-of-payments-tmenu ()
@@ -137,6 +141,7 @@
   ["Projected number of payments"
    ("n" "Number of Payments" casual-calc--fin-number-of-payments :transient t)]
 
+  casual-calc-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-fin-rate-of-return-tmenu ()
@@ -155,6 +160,7 @@
   ["Rate of Return"
    ("r" "Where payment made at end of period" casual-calc--fin-rate-of-return :transient t)]
 
+  casual-calc-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-fin-irr-tmenu ()
@@ -168,6 +174,7 @@
 
   [("i" "Internal Rate of Return (1:)" casual-calc--fin-irr :transient t)]
 
+  casual-calc-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-fin-periods-to-target-tmenu ()
@@ -185,6 +192,7 @@
   ["Periods to Target"
    ("n" "Periods" casual-calc--fin-periods-to-reach-target :transient t)]
 
+  casual-calc-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-fin-depreciation-tmenu ()
@@ -207,6 +215,7 @@
    ("2" "Sum-of-Years Digits (c, s, l, p)" casual-calc--fin-depreciation-sum-of-years :transient t)
    ("3" "Double Declining Balance (c, s, l, p)" casual-calc--fin-depreciation-double-declining-balance :transient t)]
 
+  casual-calc-stack-group
   casual-calc-navigation-group)
 
 ;; Wrapped Functions -----

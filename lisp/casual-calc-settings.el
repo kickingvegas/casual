@@ -143,6 +143,7 @@
     :description "𝑗 notation"
     :transient nil)]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 
@@ -154,6 +155,7 @@
    ("s" "Scientific" calc-sci-notation :transient nil)
    ("e" "Engineering" calc-eng-notation :transient nil)]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 ;; = Functions =

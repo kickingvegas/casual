@@ -46,6 +46,20 @@ menu."
     ("O" "Open Calc Settings File" casual-calc-open-settings-file :transient nil)
     ("i" "Insert variables into buffer…" casual-calc--insert-variables :transient nil)]]
 
+  ["Formula"
+   [("F" "Define…" calc-user-define-formula)
+    ("G" "Get Definition…" calc-get-user-defn)]
+   [("E" "Edit…" calc-user-define-edit)
+    ("X" "Expand" calc-expand-formula :transient t)]
+   [("P" "Persist…" calc-user-define-permanent)
+    ("C" "Composition…" calc-user-define-composition)]]
+
+  ["Misc"
+   :class transient-row
+   ("O" "Open Calc File" casual-calc-open-settings-file :transient nil)
+   ("i" "Insert Variables…" casual-calc--insert-variables :transient nil)]
+
+  casual-calc-operators-stack-group
   casual-calc-stack-group
   [:class transient-row
    (casual-lib-quit-one)

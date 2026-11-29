@@ -32,15 +32,17 @@
   "Casual unit conversions menu."
   [["Unit Conversions"
     ("c" "Convert" calc-convert-units :transient t)
+    ("b" "Convert to Base Unit" calc-base-units :transient t)]
+   [""
     ("t" "Convert Temperature" calc-convert-temperature :transient t)
-    ("b" "Convert to Base Unit" calc-base-units :transient t)
     ;; TODO: display current autorange state
     ;;("a" "Autorange" calc-autorange-units :transient t)
-    ("r" "Remove Units" calc-remove-units :transient t)
+    ("r" "Remove Units" calc-remove-units :transient t)]
+   [""
     ("x" "Extract Units" calc-extract-units :transient t)
-    ("v" "View Units" calc-view-units-table :transient t)]
-   casual-calc-operators-group]
+    ("v" "View Units" calc-view-units-table :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (provide 'casual-calc-units)

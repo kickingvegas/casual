@@ -51,9 +51,8 @@
     ("r" "Extract Row…" calc-mrow :transient t)
     ("c" "Extract Column…" calc-mcol :transient t)
     ("p" "Pack (𝑛)" calc-pack :transient t)
-    ("u" "Unpack" calc-unpack :transient t)]
-
-   casual-calc-operators-group]
+    ("u" "Unpack" calc-unpack :transient t)]]
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-vector-building-tmenu ()
@@ -78,10 +77,9 @@
     ("l" "Length" calc-vlength :transient t)
     ("c" "Vector Count" calc-vector-count :transient t)
     ("f" "Vector Find (𝟣:)" calc-vector-find :transient t)
-    ("h" "Histogram" calc-histogram :transient t)]
+    ("h" "Histogram" calc-histogram :transient t)]]
 
-   casual-calc-operators-group]
-
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-vector-arithmetic-tmenu ()
@@ -97,9 +95,9 @@
     ("&" "Inverse" calc-inv :inapt-if-not casual-calc-square-matrixp :transient t)
     ("d" "Determinant" calc-mdet :inapt-if-not casual-calc-square-matrixp  :transient t)
     ("l" "LU Decomposition" calc-mlud :inapt-if-not casual-calc-square-matrixp :transient t)
-    ("T" "Trace" calc-mtrace :inapt-if-not casual-calc-square-matrixp :transient t)]
-   casual-calc-operators-group]
+    ("T" "Trace" calc-mtrace :inapt-if-not casual-calc-square-matrixp :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 ;; TODO: add Transient prefix arguments n
@@ -128,9 +126,9 @@
    ["Paired-Sample Statistics" ; predicate for two vectors of the same size
     ("5" "Covariance" calc-vector-covariance :transient t)
     ("6" "Population Covariance" calc-vector-pop-covariance :transient t)
-    ("7" "Correlation" calc-vector-correlation :transient t)]
-   casual-calc-operators-group]
+    ("7" "Correlation" calc-vector-correlation :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-set-operations-tmenu ()
@@ -142,8 +140,8 @@
     ("D" "Difference" calc-set-difference :transient t)
     ("x" "xor" calc-set-xor :transient t)
     ("~" "Complement" calc-set-complement :transient t)
-    ("#" "Cardinality" calc-set-cardinality :transient t)]
-   casual-calc-operators-group]
+    ("#" "Cardinality" calc-set-cardinality :transient t)]]
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-map-and-reduce-tmenu ()
@@ -152,8 +150,8 @@
     ("m" "map" calc-map :transient t)
     ("r" "reduce" calc-reduce :transient t)
     ("a" "apply" calc-apply :transient t)
-    ("A" "accumulate" calc-accumulate :transient t)]
-   casual-calc-operators-group]
+    ("A" "accumulate" calc-accumulate :transient t)]]
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 ;;; Wrapped Functions

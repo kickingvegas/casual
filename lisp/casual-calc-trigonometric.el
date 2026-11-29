@@ -80,7 +80,7 @@
     :transient t)
    ("h" "Hyperbolic›" casual-calc-hyperbolic-trig-tmenu)]
 
-  casual-calc-operators-group-row
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 
@@ -93,9 +93,9 @@
    ["Inverse Hyperbolic"
     ("S" "arcsinh" calc-arcsinh :transient t)
     ("C" "arccosh" calc-arccosh :transient t)
-    ("T" "arctanh" calc-arctanh :transient t)]
-   casual-calc-operators-group]
+    ("T" "arctanh" calc-arctanh :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (provide 'casual-calc-trigonometric)
