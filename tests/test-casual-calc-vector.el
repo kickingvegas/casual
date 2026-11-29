@@ -1,6 +1,6 @@
 ;;; test-casual-calc-vector.el --- Casual Vector/Matrix Menu Tests  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2024-2025  Charles Y. Choi
+;; Copyright (C) 2024-2026  Charles Y. Choi
 
 ;; Author: Charles Choi <kickingvegas@gmail.com>
 ;; Keywords: tools
@@ -300,6 +300,7 @@
       (((symbol-function #'calc-vector-count) (lambda (x) (interactive)(print "WARNING: override")))
        ((symbol-function #'calc-vector-sum) (lambda (x) (interactive)(print "WARNING: override")))
        ((symbol-function #'calc-vector-max) (lambda (x) (interactive)(print "WARNING: override")))
+       ((symbol-function #'calc-vector-min) (lambda (x) (interactive)(print "WARNING: override")))
        ((symbol-function #'calc-vector-mean) (lambda (x) (interactive)(print "WARNING: override")))
        ((symbol-function #'calc-vector-mean-error) (lambda (x) (interactive)(print "WARNING: override")))
        ((symbol-function #'calc-vector-median) (lambda (x) (interactive)(print "WARNING: override")))
@@ -316,6 +317,7 @@
     (let* ((test-vectors '(("c" . calc-vector-count)
                            ("s" . calc-vector-sum)
                            ("x" . calc-vector-max)
+                           ("n" . calc-vector-min)
                            ("m" . calc-vector-mean)
                            ("h" . casual-calc--histogram)
                            ("e" . calc-vector-mean-error)

@@ -110,6 +110,7 @@
     ("c" "Vector Count" calc-vector-count :transient t)
     ("s" "Sum" calc-vector-sum :transient t)
     ("x" "Max" calc-vector-max :transient t)
+    ("n" "Min" calc-vector-min :transient t)
     ("m" "Mean" calc-vector-mean :transient t)
     ("h" "Histogram…" casual-calc--histogram :transient t)
     ("e" "Mean Error" calc-vector-mean-error :transient t)
