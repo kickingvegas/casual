@@ -24,6 +24,7 @@
 
 ;;; Code:
 (require 'calc)
+(require 'calc-prog)
 (require 'casual-calc--calc)
 (require 'transient)
 (require 'casual-lib)
@@ -34,17 +35,19 @@
   "Stored variable operations menu.
 Operations to store, recall, clear, and edit variables are provided by this
 menu."
-  ["Variable Operations"
-   [("s" "Store (𝟣:)…" casual-calc--store :transient t)
-    ("r" "Recall…" casual-calc--recall :transient t)
-    ("c" "Clear…" casual-calc--unstore :transient t)
+  ["User Defined Variables and Formulas"
+   ["Variable"
+    ("s" "STO" casual-calc--store :transient t)
+    ("c" "CLEAR" casual-calc--unstore :transient t)]
+   [""
+    ("r" "RCL" casual-calc--recall :transient t)
     ("l" "Let…" casual-calc--let :transient t)]
-   [("e" "Edit…" casual-calc--edit-variable :transient nil)
-    ("o" "Copy to other variable…" casual-calc--copy-variable :transient t)
-    ("x" "Exchange (𝟣:) to variable…" casual-calc--store-exchange :transient t)]
-   [("p" "Persist…" casual-calc--permanent-variable :transient t)
-    ("O" "Open Calc Settings File" casual-calc-open-settings-file :transient nil)
-    ("i" "Insert variables into buffer…" casual-calc--insert-variables :transient nil)]]
+   [""
+    ("e" "Edit…" casual-calc--edit-variable :transient nil)
+    ("o" "Copy to other…" casual-calc--copy-variable :transient t)]
+   [""
+    ("x" "Exchange (𝟣:) to…" casual-calc--store-exchange :transient t)
+    ("p" "Persist…" casual-calc--permanent-variable :transient t)]]
 
   ["Formula"
    [("F" "Define…" calc-user-define-formula)
@@ -60,7 +63,6 @@ menu."
    ("i" "Insert Variables…" casual-calc--insert-variables :transient nil)]
 
   casual-calc-operators-stack-group
-  casual-calc-stack-group
   [:class transient-row
    (casual-lib-quit-one)
    ("w" "COPY" casual-calc--copy-as-kill :transient t)

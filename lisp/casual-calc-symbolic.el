@@ -49,6 +49,7 @@
     :pad-keys t
     ("E" "Simplify" casual-calc--alg-evaluate :transient t)
     ("=" "Evaluate Variables" casual-calc--evaluate :transient t)
+    ("X" "Expand Formula" calc-expand-formula :transient t)
     ("m" "⋯›" casual-calc-symbolic-manipulation-tmenu :transient nil)]
    [""
     :pad-keys t
