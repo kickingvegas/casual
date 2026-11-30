@@ -31,6 +31,7 @@
 (require 'tabify)
 (require 'electric)
 (require 'project)
+(require 'descr-text)
 (require 'casual-editkit-constants)
 (require 'casual-editkit-settings)
 (require 'casual-timezone)
@@ -252,6 +253,9 @@ inserting common miscellaneous symbols."
    ["Emoji"
     ("l" "List" emoji-list)
     ("d" "Describe" emoji-describe)]
+
+   ["Char"
+    ("D" "Describe" describe-char)]
 
    ["Zoom"
     ("+" "Increase" emoji-zoom-increase :transient t)
