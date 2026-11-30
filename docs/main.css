@@ -2,6 +2,24 @@
  * Copyright 2025-2026 Charles Y. Choi
  */
 
+:root {
+    color-scheme: light dark;
+    --light-bg: #f9f9f9;
+    --light-color: black;
+    --light-code-bg: #efefef;
+    --light-code-color: black;
+
+    --dark-bg: #1c1c1c;
+    --dark-color: #f0f0f0;
+    --dark-code-bg: #2f2f2f;
+    --dark-code-color: #f0f0f0;
+
+    --light-link-visited: blue;
+    --light-link-active: #1593F5;
+    --dark-link-visited: #3287a8;
+    --dark-link-active: #32a885;
+}
+
 @media only screen and (max-device-width: 500px) {
     body {
         margin: 0pt;
@@ -9,8 +27,6 @@
         padding-left: 0.15in;
         padding-right: 0.15in;
         padding-bottom: 0.05in;
-        font-family: Optima, Constantia, 'Linux Biolinum O', "Linux Libertine Display O", 'Times New Roman', Arial;
-        font-size: 14pt;
     }
 }
 
@@ -21,68 +37,16 @@
         padding-left: 0.5in;
         padding-right: 0.5in;
         padding-bottom: 0.25in;
-        font-family: Optima, Constantia, 'Linux Biolinum O', "Linux Libertine Display O", 'Times New Roman', Arial;
-        font-size: 14pt;
     }
 }
 
-
-@media (prefers-color-scheme: dark) {
-    body {
-        background-color: #1C1C1C;
-        color: #f0f0f0;
-    }
-
-    .lisp-preformatted {
-        background-color: #2F2F2F;
-        color: #F0F0F0;
-        font-family: Menlo, Consolas, "Noto Mono", monospace, Monaco, "Courier New", Courier;
-        font-size: 85%;
-        padding: 8pt;
-    }
-
-    .example-preformatted {
-        background-color: #2F2F2F;
-        color: #F0F0F0;
-        font-family: Menlo, Consolas, "Noto Mono", monospace, Monaco, "Courier New", Courier;
-        font-size: 85%;
-        padding: 8pt;
-    }
-
-    a:link, a:visited {
-        color: #3287a8;
-        text-decoration: none;
-    }
-
-    a:hover, a:active {
-        color: #32a885;
-        text-decoration: underline;
-    }
+body {
+    font-family: Optima, Constantia, 'Linux Biolinum O', "Linux Libertine Display O", 'Times New Roman', Arial;
+    font-size: 14pt;
+    -webkit-text-size-adjust: 100%;
+    background-color: light-dark(var(--light-bg), var(--dark-bg));
+    color: light-dark(var(--light-color), var(--dark-color));
 }
-
-@media (prefers-color-scheme: light) {
-    body {
-        background-color: #f9f9f9;
-        color: black;
-    }
-
-    .lisp-preformatted {
-        font-family: Menlo, Consolas, "Noto Mono", monospace, Monaco, "Courier New", Courier;
-        font-size: 85%;
-        padding: 8pt;
-    }
-
-    a:link, a:visited {
-        color: blue;
-        text-decoration: none;
-    }
-
-    a:hover, a:active {
-        color: #1593F5;
-        text-decoration: underline;
-    }
-}
-
 
 p {
     margin-top: 2pt;
@@ -198,6 +162,35 @@ code {
     width: 5in;
     height: 5in;
 }
+
+a:link, a:visited {
+    color: light-dark(var(--light-link-visited), var(--dark-link-visited));
+    text-decoration: none;
+}
+
+a:hover, a:active {
+    color: light-dark(var(--light-link-active), var(--dark-link-active));
+    text-decoration: underline;
+}
+
+
+.lisp-preformatted {
+    font-family: Menlo, Consolas, "Noto Mono", monospace, Monaco, "Courier New", Courier;
+    font-size: 85%;
+    padding: 8pt;
+    background-color: light-dark(var(--light-code-bg), var(--dark-code-bg));
+    color: light-dark(var(--light-code-color), var(--dark-code-color));
+}
+
+
+.example-preformatted {
+    font-family: Menlo, Consolas, "Noto Mono", monospace, Monaco, "Courier New", Courier;
+    font-size: 85%;
+    padding: 8pt;
+    background-color: light-dark(var(--light-code-bg), var(--dark-code-bg));
+    color: light-dark(var(--light-code-color), var(--dark-code-color));
+}
+
 
 @view-transition {
   navigation: auto;
