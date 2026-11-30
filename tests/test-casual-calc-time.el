@@ -1,6 +1,6 @@
 ;;; test-casual-calc-time.el --- Casual Time Menu Tests   -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2024-2025  Charles Y. Choi
+;; Copyright (C) 2024-2026  Charles Y. Choi
 
 ;; Author: Charles Choi <kickingvegas@gmail.com>
 ;; Keywords: tools
@@ -55,7 +55,7 @@
       (((symbol-function #'calc-new-week) (lambda (x) (interactive)(print "WARNING: override")))
        ((symbol-function #'calc-new-month) (lambda (x) (interactive)(print "WARNING: override")))
        ((symbol-function #'calc-new-year) (lambda (x) (interactive)(print "WARNING: override"))))
-    (let* ((test-vectors '(("w" . calc-new-week)
+    (let* ((test-vectors '(("W" . calc-new-week)
                            ("m" . calc-new-month)
                            ("y" . calc-new-year)))
            (test-vectors (append test-vectors casualt-test-operators-group)))

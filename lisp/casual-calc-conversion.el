@@ -76,8 +76,7 @@
                             (casual-calc-unicode-get :fraction)))
      :transient t)]]
 
-  casual-calc-operators-group-row
-
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (provide 'casual-calc-conversion)

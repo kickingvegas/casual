@@ -39,11 +39,17 @@
                         ("x" . casual-calc--store-exchange)
                         ("p" . casual-calc--permanent-variable)
                         ("O" . casual-calc-open-settings-file)
-                        ("i" . casual-calc--insert-variables))))
+                        ("i" . casual-calc--insert-variables)
+                        ("F" . calc-user-define-formula)
+                        ("G" . calc-get-user-defn)
+                        ("E" . calc-user-define-edit)
+                        ;; ("X" . calc-expand-formula)
+                        ("P" . calc-user-define-permanent)
+                        ("C" . calc-user-define-composition)
+                        )))
     (casualt-suffix-testbench-runner test-vectors
                                      #'casual-calc-variable-crud-tmenu
-                                     '(lambda () (random 5000))))
-  )
+                                     '(lambda () (random 5000)))))
 
 
 

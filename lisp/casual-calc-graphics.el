@@ -366,14 +366,14 @@ This string name is used in the canvas legend (key)."
     ("p" "Print" calc-graph-print
                                         ;:description (lambda () (format "Print (%s)…" calc-gnuplot-print-device))
      :transient nil)
-    ("C" "Raw Command…" calc-graph-command :transient nil)]
-   casual-calc-operators-group]
+    ("C" "Raw Command…" calc-graph-command :transient nil)]]
 
   ["Data"
    :pad-keys t
    ("E" "Examples›" casual-calc-graph-examples-tmenu :transient nil)]
   ;;("v" "Vector/Matrix›" casual-calc-vector-tmenu :transient nil)
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 
@@ -396,17 +396,18 @@ This string name is used in the canvas legend (key)."
    ["Title"
     ("x" "Set 𝑥…" casual-calc--graph-title-x :transient t); refactor to new axis menu
     ("y" "Set 𝑦…" casual-calc--graph-title-y :transient t)
-    ("z" "Set 𝑧…" casual-calc--graph-title-z :transient t)]
+    ("c" "Set 𝑧…" casual-calc--graph-title-z :transient t)]
 
    ["Log/Linear"
     ("X" "Toggle 𝑥" casual-calc--graph-log-x :transient t)
     ("Y" "Toggle 𝑦" casual-calc--graph-log-y :transient t)
-    ("Z" "Toggle 𝑧" casual-calc--graph-log-z :transient t)]
+    ("C" "Toggle 𝑧" casual-calc--graph-log-z :transient t)]
 
    ["Zero Axis"
     ("1" "Toggle 𝑥" casual-calc--graph-zero-x :transient t); refactor to new menu
     ("2" "Toggle 𝑦" casual-calc--graph-zero-y :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-graph-examples-tmenu ()
@@ -421,9 +422,7 @@ This string name is used in the canvas legend (key)."
     ("c" "insert [0.0 .. 100.0]"
      casual-calc--push-float-interval-0-100 :transient t)
     ("d" "insert [-1.0 .. 1.0]"
-     casual-calc--push-float-interval-1-symmetric :transient t)]
-
-   casual-calc-operators-group]
+     casual-calc--push-float-interval-1-symmetric :transient t)]]
 
   ["Curves"
    ["Trigonometric"
@@ -442,6 +441,7 @@ This string name is used in the canvas legend (key)."
     ("6" "𝑥² + 𝟣" casual-calc--push-polynomial-order-2 :transient t)
     ("7" "𝑥³ + 𝑥² + 𝟣" casual-calc--push-polynomial-order-3 :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-graph-settings-tmenu ()
@@ -455,6 +455,7 @@ This string name is used in the canvas legend (key)."
     :transient nil)
    ("Q" "Quit Gnuplot Session" calc-graph-quit :transient nil)]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-curve-style-tmenu ()
@@ -465,6 +466,7 @@ This string name is used in the canvas legend (key)."
    ["Point"
     ("p" "Toggle Point" casual-calc--graph-toggle-point-style :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 

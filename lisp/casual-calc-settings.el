@@ -41,7 +41,7 @@
                     (casual-lib-checkbox-label calc-algebraic-mode
                                                "Algebraic Mode"))
      :transient t)
-    ("z" "Leading Zeroes" calc-leading-zeros
+    ("Z" "Leading Zeroes" calc-leading-zeros
      :description (lambda ()
                     (casual-lib-checkbox-label calc-leading-zeros
                                                "Leading Zeroes"))
@@ -143,6 +143,7 @@
     :description "𝑗 notation"
     :transient nil)]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 
@@ -154,6 +155,7 @@
    ("s" "Scientific" calc-sci-notation :transient nil)
    ("e" "Engineering" calc-eng-notation :transient nil)]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 ;; = Functions =

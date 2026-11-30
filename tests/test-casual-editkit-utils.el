@@ -146,6 +146,7 @@
       (let ((test-vectors
              '((:binding "e😀" :command emoji-search)
                (:binding "l" :command emoji-list)
+               (:binding "D" :command describe-char)
                (:binding "d" :command emoji-describe)
                (:binding "+" :command emoji-zoom-increase)
                (:binding "-" :command emoji-zoom-decrease)

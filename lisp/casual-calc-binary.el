@@ -46,15 +46,12 @@
     ("M-l" "arithmetic left" casual-calc--lshift-arith :transient t)
     ("M-r" "arithmetic right" casual-calc--rshift-arith :transient t)
     ("C-r" "rotate binary" casual-calc--rotate-binary :transient t)]
-
-   casual-calc-operators-group
-
    ["Utils"
     ("R" casual-calc-radix-tmenu
      :description (lambda ()
                     (format "Radix (now %s)›" (casual-calc-number-radix-label)))
      :transient t)
-    ("z" "Leading Zeroes" calc-leading-zeros
+    ("Z" "Leading Zeroes" calc-leading-zeros
      :description (lambda ()
                     (casual-lib-checkbox-label calc-leading-zeros "Leading Zeroes"))
      :transient t)
@@ -62,10 +59,11 @@
      :description (lambda ()
                     (format "Set Thousands Separator (now %s)…" calc-group-char))
      :transient t)
-    ("w" "Set Word Size…" casual-calc--word-size :transient t)
+    ("W" "Set Word Size…" casual-calc--word-size :transient t)
     ("u" "Unpack Bits" casual-calc--unpack-bits :transient t)
     ("p" "Pack Bits" casual-calc--pack-bits :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 

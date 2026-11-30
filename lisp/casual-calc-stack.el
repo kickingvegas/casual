@@ -1,6 +1,6 @@
 ;;; casual-calc-stack.el --- Casual Stack Menu            -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2024-2025  Charles Y. Choi
+;; Copyright (C) 2024-2026  Charles Y. Choi
 
 ;; Author: Charles Choi <kickingvegas@gmail.com>
 ;; Keywords: tools
@@ -57,18 +57,24 @@ from `kill-ring' operations."
      casual-calc-customize-kill-line-numbering :transient nil)
     ("s" "Save Settings" calc-save-modes :transient t)]]
 
+  casual-calc-stack-group
   casual-calc-navigation-group)
 
 
 ;; Wrapped Functions
-(defun casual-calc--stack-roll-all ()
-  "Roll down all elements currently on the stack.
+(defun casual-calc--stack-roll-all (arg)
+  "Roll all elements currently on the stack.
+
+If prefix ARG is non-nil, then roll up, otherwise roll down.
 
 * References
 - info node `(calc) Stack Manipulation'
-- `calc-roll-down'"
-  (interactive)
-  (calc-roll-down (calc-stack-size)))
+- `calc-roll-down'
+- `calc-roll-up'"
+  (interactive "P")
+  (if arg
+      (calc-roll-up (calc-stack-size))
+    (calc-roll-down (calc-stack-size))))
 
 (defun casual-calc--stack-clear ()
   "Clear entire stack."

@@ -49,11 +49,11 @@
     :pad-keys t
     ("E" "Simplify" casual-calc--alg-evaluate :transient t)
     ("=" "Evaluate Variables" casual-calc--evaluate :transient t)
+    ("X" "Expand Formula" calc-expand-formula :transient t)
     ("m" "⋯›" casual-calc-symbolic-manipulation-tmenu :transient nil)]
    [""
     :pad-keys t
-    ("F" "Formula›" casual-calc-subformula-tmenu :transient nil)]
-   casual-calc-operators-group]
+    ("F" "Formula›" casual-calc-subformula-tmenu :transient nil)]]
 
   [["Polynomial"
     :pad-keys t
@@ -77,7 +77,8 @@
     ("S" "Summations›" casual-calc-summations-tmenu :transient nil)
     ("l" "Equalities & Logic›" casual-calc-symbolic-logic-tmenu :transient nil)
     ("g" "Graphics›" casual-calc-plot-tmenu :transient nil)
-    ("z" "Variables›" casual-calc-variable-crud-tmenu :transient nil)]
+    ;; ("z" "VAR›" casual-calc-variable-crud-tmenu :transient nil)
+    ]
 
    ["Settings"
     ("A" calc-algebraic-mode
@@ -92,6 +93,7 @@
                             (casual-calc-angle-mode-label)))
      :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-subformula-tmenu ()
@@ -134,6 +136,7 @@
   ;;  ("-" "Subtract…" casual-calc--sel-sub-both-sides :transient t)
   ;;  ]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-symbolic-manipulation-tmenu ()
@@ -144,9 +147,9 @@ Commands to manipulate a symbolic expression."
     ("=" "Evaluate Variables" casual-calc--evaluate :transient t)
     ("e" "Expand Formula" casual-calc--expand-formula :transient t)
     ("m" "Map Equation" casual-calc--map-equation :transient t)
-    ("s" "Substitute" casual-calc--substitute :transient t)]
-   casual-calc-operators-group]
+    ("s" "Substitute" casual-calc--substitute :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 
@@ -157,12 +160,15 @@ Commands to manipulate a polynomial expression."
     ("f" "Factor" casual-calc--factor :transient t)
     ("e" "Expand" casual-calc--expand :transient t)
     ("c" "Collect…" casual-calc--collect :transient t)
-    ("a" "Apart" casual-calc--apart :transient t)
+    ("a" "Apart" casual-calc--apart :transient t)]
+   [""
     ("n" "Normalize Ratio" casual-calc--normalize-rat :transient t)
-    ("\\" "Polynomial Divide" casual-calc--poly-div :transient t)
+    ("D" "Polynomial Divide" casual-calc--poly-div :transient t)
     ("%" "Polynomial Remainder" casual-calc--poly-rem :transient t)
-    ("/" "Polynomial Divide & Remainder" casual-calc--poly-div-rem :transient t)
+    ("/" "Polynomial Divide & Remainder" casual-calc--poly-div-rem :transient t)]
+   [""
     ("g" "Polynomial GCD" casual-calc--poly-gcd :transient t)]]
+  casual-calc-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc--calculus-tmenu ()
@@ -172,9 +178,9 @@ Commands to perform Calculus."
     ("n" "Numeric Integral…" casual-calc--num-integral :transient t)
     ("t" "Taylor…" casual-calc--taylor :transient t)
     ("d" "Derivative…" casual-calc--derivative :transient t)
-    ("i" "Integral…" casual-calc--integral :transient t)]
-   casual-calc-operators-group]
+    ("i" "Integral…" casual-calc--integral :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-solve-symbolic-tmenu ()
@@ -182,9 +188,9 @@ Commands to perform Calculus."
 Commands to solve an algebraic expression symbolically."
   [["Symbolic Solutions"
     ("s" "Solve for…" casual-calc--solve-for :transient t)
-    ("p" "Polynomial roots for…" casual-calc--poly-roots :transient t)]
-   casual-calc-operators-group]
+    ("p" "Polynomial roots for…" casual-calc--poly-roots :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-solve-numeric-tmenu ()
@@ -195,9 +201,9 @@ Commands to solve an algebraic expression numerically."
     ("m" "Find Minimum…" casual-calc--find-minimum :transient t)
     ("x" "Find Maximum…" casual-calc--find-maximum :transient t)
     ("h" "Head" casual-calc--head :transient t)
-    ("w" "Why" casual-calc--why :transient t)]
-   casual-calc-operators-group]
+    ("W" "Why" casual-calc--why :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-curve-fit-tmenu ()
@@ -206,9 +212,9 @@ Curve fit commands."
   [["Curve Fit"
     ("c" "Curve Fit" casual-calc--curve-fit :transient t)
     ("p" "Polynomial Interpolation" casual-calc--poly-interp :transient t)
-    ("o" "Open Curve Fit Data…" casual-calc-read-curvefit-data :transient t)]
-   casual-calc-operators-group]
+    ("o" "Open Curve Fit Data…" casual-calc-read-curvefit-data :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-summations-tmenu ()
@@ -218,9 +224,9 @@ Summation commands."
     ("s" "𝚺" casual-calc--summation :transient t)
     ("a" "𝚺 alternating" casual-calc--alt-summation :transient t)
     ("p" "𝚷" casual-calc--product :transient t)
-    ("t" "Tabulate" casual-calc--tabulate :transient t)]
-   casual-calc-operators-group]
+    ("t" "Tabulate" casual-calc--tabulate :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (transient-define-prefix casual-calc-symbolic-logic-tmenu ()
@@ -235,8 +241,7 @@ Symbolic logic commands."
     ("L" "≤" casual-calc--less-equal :transient t)
     ("G" "≥" casual-calc--greater-equal :transient t)]
 
-   [("x" "Remove Comparator" casual-calc--remove-equal :transient t)]
-   casual-calc-operators-group]
+   [("x" "Remove Comparator" casual-calc--remove-equal :transient t)]]
 
   [["Operators"
     ("!" "not (!)" casual-calc--logical-not :transient t)
@@ -247,6 +252,7 @@ Symbolic logic commands."
     ("e" "∈" casual-calc--in-set :transient t)
     ("i" "if" casual-calc--logical-if :transient t)]]
 
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 
