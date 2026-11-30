@@ -1,6 +1,6 @@
 ;;; test-casual-calc-binary.el --- Casual Binary Menu Tests  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2024-2025  Charles Y. Choi
+;; Copyright (C) 2024-2026  Charles Y. Choi
 
 ;; Author: Charles Choi <kickingvegas@gmail.com>
 ;; Keywords: tools
@@ -45,10 +45,10 @@
                         ("ò" . casual-calc--rshift-arith)
                         ("" . casual-calc--rotate-binary)
 
-                        ("z" . calc-leading-zeros)
+                        ("Z" . calc-leading-zeros)
                         ("," . calc-group-char)
                         ("R" . casual-calc-radix-tmenu)
-                        ("w" . casual-calc--word-size)
+                        ("W" . casual-calc--word-size)
                         ("u" . casual-calc--unpack-bits)
                         ("p" . casual-calc--pack-bits))))
       (casualt-suffix-testbench-runner test-vectors

@@ -35,22 +35,35 @@
 Operations to store, recall, clear, and edit variables are provided by this
 menu."
   ["Variable Operations"
-   [("s" "Store (𝟣:)…" casual-calc--store :transient nil)
-    ("r" "Recall…" casual-calc--recall :transient nil)
-    ("c" "Clear…" casual-calc--unstore :transient nil)
-    ("l" "Let…" casual-calc--let :transient nil)]
+   [("s" "Store (𝟣:)…" casual-calc--store :transient t)
+    ("r" "Recall…" casual-calc--recall :transient t)
+    ("c" "Clear…" casual-calc--unstore :transient t)
+    ("l" "Let…" casual-calc--let :transient t)]
    [("e" "Edit…" casual-calc--edit-variable :transient nil)
     ("o" "Copy to other variable…" casual-calc--copy-variable :transient t)
     ("x" "Exchange (𝟣:) to variable…" casual-calc--store-exchange :transient t)]
-
    [("p" "Persist…" casual-calc--permanent-variable :transient t)
     ("O" "Open Calc Settings File" casual-calc-open-settings-file :transient nil)
     ("i" "Insert variables into buffer…" casual-calc--insert-variables :transient nil)]]
 
+  ["Formula"
+   [("F" "Define…" calc-user-define-formula)
+    ("G" "Get Definition…" calc-get-user-defn)]
+   [("E" "Edit…" calc-user-define-edit)
+    ("X" "Expand" calc-expand-formula :transient t)]
+   [("P" "Persist…" calc-user-define-permanent)
+    ("C" "Composition…" calc-user-define-composition)]]
+
+  ["Misc"
+   :class transient-row
+   ("O" "Open Calc File" casual-calc-open-settings-file :transient nil)
+   ("i" "Insert Variables…" casual-calc--insert-variables :transient nil)]
+
+  casual-calc-operators-stack-group
+  casual-calc-stack-group
   [:class transient-row
    (casual-lib-quit-one)
-   (casual-calc-algebraic-entry)
-   (casual-calc-pop)
+   ("w" "COPY" casual-calc--copy-as-kill :transient t)
    (casual-calc-undo-suffix)
    (casual-lib-quit-all)])
 

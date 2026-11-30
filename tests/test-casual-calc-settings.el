@@ -1,6 +1,6 @@
 ;;; test-casual-calc-settings.el --- Casual Settings Menu Tests  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2024-2025  Charles Y. Choi
+;; Copyright (C) 2024-2026  Charles Y. Choi
 
 ;; Author: Charles Choi <kickingvegas@gmail.com>
 ;; Keywords: tools
@@ -64,7 +64,7 @@
        ((symbol-function #'calc-save-modes) (lambda (x) (interactive)(print "WARNING: override")))
        ((symbol-function #'calc-reset) (lambda (x) (interactive)(print "WARNING: override"))))
     (let* ((test-vectors '(("A" . calc-algebraic-mode)
-                           ("z" . calc-leading-zeros)
+                           ("Z" . calc-leading-zeros)
                            ("F" . calc-frac-mode)
                            ("s" . calc-symbolic-mode)
                            ("p" . calc-polar-mode)

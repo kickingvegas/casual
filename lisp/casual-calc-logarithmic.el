@@ -1,6 +1,6 @@
 ;;; casual-calc-logarithmic.el --- Casual Logarithmic Menu  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2024-2025  Charles Y. Choi
+;; Copyright (C) 2024-2026  Charles Y. Choi
 
 ;; Author: Charles Choi <kickingvegas@gmail.com>
 ;; Keywords: tools
@@ -58,7 +58,7 @@
      :description (lambda () (casual-calc-unicode-get :e))
      :transient t)]]
 
-  casual-calc-operators-group-row
+  casual-calc-operators-stack-group
   casual-calc-navigation-group)
 
 (provide 'casual-calc-logarithmic)

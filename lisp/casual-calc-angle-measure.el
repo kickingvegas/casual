@@ -42,12 +42,9 @@
     :description (lambda () (casual-calc-unicode-get :radians))
     :transient nil)
    ("h" "Hours-Minutes-Seconds" calc-hms-mode :transient nil)]
-  [:class transient-row
-   (casual-lib-quit-one)
-   (casual-calc-algebraic-entry)
-   (casual-calc-pop)
-   (casual-calc-undo-suffix)
-   (casual-lib-quit-all)])
+
+  casual-calc-operators-stack-group
+  casual-calc-navigation-group)
 
 (provide 'casual-calc-angle-measure)
 ;;; casual-calc-angle-measure.el ends here

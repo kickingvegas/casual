@@ -104,7 +104,7 @@ plain ASCII-range string."
   "Pop."
   :transient t
   :key "DEL"
-  :description "Pop"
+  :description "POP"
   (interactive)
   (call-interactively #'calc-pop))
 
@@ -159,13 +159,70 @@ Invokes command `calc-roll-down'."
    ("/" "DIV" casual-calc--divide :transient t)
    ("M" "MOD" casual-calc--mod :transient t)])
 
+
+(defun casual-calc--stack-roll-down-all ()
+  "Roll down all elements currently on the stack.
+
+* References
+- info node `(calc) Stack Manipulation'
+- `calc-roll-down'"
+  (interactive)
+  (calc-roll-down (calc-stack-size)))
+
+(defun casual-calc--stack-roll-up-all ()
+  "Roll up all elements currently on the stack.
+
+* References
+- info node `(calc) Stack Manipulation'
+- `calc-roll-up'"
+  (interactive)
+  (calc-roll-up (calc-stack-size)))
+
+(transient-define-group casual-calc-stack-group
+  ["Stack"
+   :class transient-row
+   (casual-calc-algebraic-entry)
+   ("`" "Edit" calc-edit)
+   (casual-calc-enter)
+   ("\\" "SWAP" calc-roll-down :transient t)
+   ("[" "ROLL↑" casual-calc--stack-roll-up-all :transient t)
+   ("]" "ROLL↓" casual-calc--stack-roll-down-all :transient t)
+   (casual-calc-pop)])
+
+(transient-define-group casual-calc-operators-stack-group
+  [
+   :pad-keys t
+   ["Stack"
+    (casual-calc-algebraic-entry)
+    ("`" "Edit" calc-edit)]
+
+   [""
+    (casual-calc-enter)
+    ("\\" "SWAP" calc-roll-down :transient t)]
+
+   [""
+    ("[" "ROLL↑" casual-calc--stack-roll-up-all :transient t)
+    ("]" "ROLL↓" casual-calc--stack-roll-down-all :transient t)]
+
+   [""
+    (casual-calc-pop)]
+
+   ["Operators"
+    ("+" "ADD" casual-calc--plus :transient t)
+    ("-" "SUB" casual-calc--minus :transient t)]
+
+   [""
+    ("*" "MUL" casual-calc--times :transient t)
+    ("/" "DIV" casual-calc--divide :transient t)]
+
+   [""
+    ("%" "MOD" casual-calc--mod :transient t)]])
+
 (transient-define-group casual-calc-navigation-group
   [:class transient-row
    (casual-lib-quit-one)
-   (casual-calc-algebraic-entry)
-   (casual-calc-enter)
-   (casual-calc-roll-down)
-   (casual-calc-pop)
+   ("w" "COPY" casual-calc--copy-as-kill :transient t)
+   ("z" "VAR›" casual-calc-variable-crud-tmenu)
    (casual-calc-undo-suffix)
    (casual-lib-quit-all)])
 

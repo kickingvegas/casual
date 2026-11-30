@@ -36,12 +36,9 @@
    ("8" "Octal" calc-octal-radix :transient nil)
    ("6" "Hexadecimal" calc-hex-radix :transient nil)
    ("n" "Other base 𝑛" calc-radix :transient nil)]
-  [:class transient-row
-   (casual-lib-quit-one)
-   (casual-calc-algebraic-entry)
-   (casual-calc-pop)
-   (casual-calc-undo-suffix)
-   (casual-lib-quit-all)])
+
+  casual-calc-operators-stack-group
+  casual-calc-navigation-group)
 
 (provide 'casual-calc-radix)
 ;;; casual-calc-radix.el ends here
