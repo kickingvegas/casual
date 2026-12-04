@@ -64,6 +64,7 @@ checkout-development				\
 checkout-main					\
 sync-development-with-main			\
 new-sprint					\
+new-branch					\
 create-merge-development-branch			\
 create-pr					\
 create-release-pr				\
@@ -125,6 +126,12 @@ sync-development-with-main: checkout-main checkout-development
 
 new-sprint: VERSION_BUMP:=$(shell python -m semver nextver $(VERSION) prerelease)
 new-sprint: sync-development-with-main bump
+
+ifdef BRANCH
+new-branch: checkout-development
+	git checkout -b $(BRANCH)
+	git push -u origin $(BRANCH)
+endif
 
 create-merge-development-branch: checkout-development
 	git checkout -b merge-development-to-main-$(TIMESTAMP)
